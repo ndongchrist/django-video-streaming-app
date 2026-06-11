@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Create account — Abi Stream{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1 class="display">Join Abi Stream</h1>
+  <p class="muted">One account to watch, chat and broadcast.</p>
+  <form method="post" class="form">{% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label }} {{ field }}
+        {% if field.errors %}<span class="field-error">{{ field.errors.0 }}</span>{% endif %}
+      </label>
+    {% endfor %}
+    <button class="btn btn-live btn-block" type="submit">Create account</button>
+  </form>
+  <p class="muted center">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+</div>
+{% endblock %}

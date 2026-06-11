@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ stream.title }} — Abi Stream{% endblock %}
+{% block content %}
+<div class="stage" data-stream-id="{{ stream.id }}" data-role="viewer">
+
+  <section class="player-col">
+    <div class="video-shell">
+      <video id="remote-video" autoplay playsinline controls></video>
+      {% if stream.is_live %}
+        <div class="video-overlay" id="player-state">Connecting to the broadcast…</div>
+      {% else %}
+        <div class="video-overlay" id="player-state">
+          {% if stream.status == "ended" %}This broadcast has ended.{% else %}The streamer hasn't gone live yet — stay tuned.{% endif %}
+        </div>
+      {% endif %}
+      <div class="player-badges">
+        {% if stream.is_live %}<span class="badge badge-live"><span class="live-dot"></span> LIVE</span>{% endif %}
+        <span class="badge badge-dark mono"><span id="viewer-count">0</span> watching</span>
+      </div>
+    </div>
+
+    <div class="player-head">
+      <div>
+        <h1>{{ stream.title }}</h1>
+        <div class="streamer-row">
+          <span class="avatar" style="--av: {{ stream.streamer.profile.avatar_color }}">{{ stream.streamer.profile.initial }}</span>
+          <div>
+            <strong>{{ stream.streamer.profile.name }}</strong>
+            <p class="muted">{{ stream.get_category_display }}{% if stream.started_at %} · started {{ stream.started_at|timesince }} ago{% endif %}</p>
+          </div>
+        </div>
+        {% if stream.description %}<p class="muted desc">{{ stream.description }}</p>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  {% include "streams/_chat_panel.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/player.js"></script>
+{% endblock %}

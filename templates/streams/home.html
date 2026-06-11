@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+  <p class="eyebrow"><span class="live-dot"></span> ON AIR · {{ live_streams|length }} channel{{ live_streams|length|pluralize }}</p>
+  <h1 class="display hero-title">Live, together.</h1>
+  <p class="muted hero-sub">Broadcast from your browser. Watch, chat and react in real time.</p>
+</section>
+
+{% if live_streams %}
+<section class="section">
+  <h2 class="section-title">Live now</h2>
+  <div class="card-grid">
+    {% for stream in live_streams %}
+    <a class="card card-live" href="{{ stream.get_absolute_url }}">
+      <div class="card-thumb">
+        <span class="badge badge-live"><span class="live-dot"></span> LIVE</span>
+        <span class="badge badge-cat">{{ stream.get_category_display }}</span>
+      </div>
+      <div class="card-body">
+        <span class="avatar" style="--av: {{ stream.streamer.profile.avatar_color }}">{{ stream.streamer.profile.initial }}</span>
+        <div>
+          <h3>{{ stream.title }}</h3>
+          <p class="muted">{{ stream.streamer.profile.name }} · started {{ stream.started_at|timesince }} ago</p>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<section class="empty">
+  <p class="empty-icon">⏻</p>
+  <h2>Nothing on air right now</h2>
+  <p class="muted">Be the first — start a broadcast and the board lights up.</p>
+  <a class="btn btn-live" href="{% url 'streams:create' %}">● Go live</a>
+</section>
+{% endif %}
+
+{% if recent_streams %}
+<section class="section">
+  <h2 class="section-title">Recent broadcasts</h2>
+  <div class="card-grid">
+    {% for stream in recent_streams %}
+    <a class="card" href="{{ stream.get_absolute_url }}">
+      <div class="card-thumb card-thumb-off">
+        <span class="badge">ENDED</span>
+        <span class="badge badge-cat">{{ stream.get_category_display }}</span>
+      </div>
+      <div class="card-body">
+        <span class="avatar" style="--av: {{ stream.streamer.profile.avatar_color }}">{{ stream.streamer.profile.initial }}</span>
+        <div>
+          <h3>{{ stream.title }}</h3>
+          <p class="muted">{{ stream.streamer.profile.name }} · peak {{ stream.peak_viewers }} viewer{{ stream.peak_viewers|pluralize }}</p>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

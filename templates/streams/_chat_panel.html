@@ -1,0 +1,25 @@
+<aside class="chat-panel">
+  <div class="chat-head">
+    <span>Live chat</span>
+    <span class="mono muted"><span class="live-dot small"></span><span class="chat-presence">0</span></span>
+  </div>
+  <div class="chat-scroll" id="chat-messages">
+    {% for m in chat_messages %}
+      <div class="chat-msg">
+        <span class="avatar avatar-xs" style="--av: {{ m.user.profile.avatar_color }}">{{ m.user.profile.initial }}</span>
+        <div><span class="chat-user {% if m.user_id == stream.streamer_id %}chat-streamer{% endif %}">{{ m.user.profile.name }}</span>
+        <span class="chat-text">{{ m.content }}</span></div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if user.is_authenticated %}
+  <form class="chat-form" id="chat-form">
+    <input id="chat-input" maxlength="300" placeholder="Say something…" autocomplete="off">
+    <button class="btn btn-live" type="submit">Send</button>
+  </form>
+  {% else %}
+  <div class="chat-form chat-locked">
+    <a href="{% url 'accounts:login' %}?next={{ request.path }}">Sign in</a>&nbsp;to join the conversation
+  </div>
+  {% endif %}
+</aside>

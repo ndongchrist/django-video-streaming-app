@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sign in — Abi Stream{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1 class="display">Welcome back</h1>
+  <p class="muted">Sign in to chat, stream and follow what's on air.</p>
+  <form method="post" class="form">{% csrf_token %}
+    {{ form.non_field_errors }}
+    <label>Username {{ form.username }}</label>
+    <label>Password {{ form.password }}</label>
+    <button class="btn btn-live btn-block" type="submit">Sign in</button>
+  </form>
+  <p class="muted center">New here? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+</div>
+{% endblock %}

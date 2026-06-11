@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Abi Stream{% endblock %}
+{% block content %}
+<section class="section">
+  <h1 class="display">Your broadcasts</h1>
+  <div class="stat-row">
+    <div class="stat"><span class="stat-num mono">{{ totals.streams }}</span><span class="muted">streams</span></div>
+    <div class="stat"><span class="stat-num mono">{{ totals.live_now }}</span><span class="muted">live now</span></div>
+    <div class="stat"><span class="stat-num mono">{{ totals.peak }}</span><span class="muted">best peak viewers</span></div>
+  </div>
+
+  {% if my_streams %}
+  <table class="table">
+    <thead><tr><th>Stream</th><th>Status</th><th>Peak</th><th>Chat msgs</th><th></th></tr></thead>
+    <tbody>
+      {% for s in my_streams %}
+      <tr>
+        <td><strong>{{ s.title }}</strong><br><span class="muted">{{ s.created_at|date:"M j, H:i" }}</span></td>
+        <td>{% if s.is_live %}<span class="badge badge-live"><span class="live-dot"></span> LIVE</span>
+            {% elif s.status == "created" %}<span class="badge">DRAFT</span>
+            {% else %}<span class="badge">ENDED</span>{% endif %}</td>
+        <td class="mono">{{ s.peak_viewers }}</td>
+        <td class="mono">{{ s.message_count }}</td>
+        <td>{% if s.status != "ended" %}
+              <a class="btn btn-ghost" href="{% url 'streams:broadcast' s.id %}">Open studio</a>
+            {% else %}
+              <a class="btn btn-ghost" href="{{ s.get_absolute_url }}">View</a>
+            {% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    <h2>No broadcasts yet</h2>
+    <p class="muted">Your first stream is one click away.</p>
+    <a class="btn btn-live" href="{% url 'streams:create' %}">● Go live</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

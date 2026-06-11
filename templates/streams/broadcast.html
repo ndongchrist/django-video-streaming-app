@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Studio · {{ stream.title }} — Abi Stream{% endblock %}
+{% block content %}
+<div class="stage" data-stream-id="{{ stream.id }}" data-role="broadcaster">
+
+  <section class="player-col">
+    <div class="player-head">
+      <div>
+        <p class="eyebrow studio-label">STUDIO</p>
+        <h1>{{ stream.title }}</h1>
+      </div>
+      <div class="onair" id="onair" data-live="{{ stream.is_live|yesno:'1,0' }}">
+        <span class="live-dot"></span><span id="onair-text">OFF AIR</span>
+        <span class="mono" id="live-timer">00:00</span>
+      </div>
+    </div>
+
+    <div class="video-shell">
+      <video id="local-video" autoplay playsinline muted></video>
+      <div class="video-overlay" id="preview-hint">Allow camera &amp; microphone to preview your stream</div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-live btn-big" id="btn-go-live">● Go live</button>
+      <button class="btn btn-danger btn-big hidden" id="btn-end">■ End stream</button>
+      <button class="btn btn-ghost" id="btn-mic">Mute mic</button>
+      <button class="btn btn-ghost" id="btn-cam">Hide camera</button>
+      <button class="btn btn-ghost" id="btn-screen">Share screen</button>
+      <span class="control-stat mono"><span class="live-dot small"></span><span id="viewer-count">0</span> watching</span>
+    </div>
+    <p class="muted hint">Share this link with your audience:
+      <code id="share-link">{{ request.scheme }}://{{ request.get_host }}{{ stream.get_absolute_url }}</code>
+      <button class="btn btn-ghost btn-xs" id="btn-copy">Copy</button>
+    </p>
+  </section>
+
+  {% include "streams/_chat_panel.html" %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/chat.js"></script>
+<script src="/static/js/studio.js"></script>
+{% endblock %}

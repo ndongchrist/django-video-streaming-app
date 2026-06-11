@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Abi Stream — Live, together{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/abistream.css' %}">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="{% url 'streams:home' %}">
+      <span class="brand-dot" aria-hidden="true"></span>abi<em>stream</em>
+    </a>
+    <nav class="nav-links">
+      <a href="{% url 'streams:home' %}">Browse</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'streams:dashboard' %}">Dashboard</a>
+        <a class="btn btn-live" href="{% url 'streams:create' %}">● Go live</a>
+        <div class="nav-user">
+          <span class="avatar" style="--av: {{ user.profile.avatar_color }}">{{ user.profile.initial }}</span>
+          <div class="nav-menu">
+            <a href="{% url 'accounts:profile' %}">Profile</a>
+            <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+              <button type="submit">Sign out</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+        <a class="btn btn-live" href="{% url 'accounts:register' %}">Create account</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% if messages %}
+    <div class="flash-stack">
+      {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main class="page">{% block content %}{% endblock %}</main>
+
+  <footer class="footer">Abi Stream - broadcast from anywhere, no installs.</footer>
+  <script src="{% static 'js/base.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

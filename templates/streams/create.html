@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}New stream — Abi Stream{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <p class="eyebrow"><span class="live-dot"></span> STUDIO SETUP</p>
+  <h1 class="display">Set up your stream</h1>
+  <p class="muted">Give viewers a reason to click. You'll preview your camera before going live.</p>
+  <form method="post" class="form">{% csrf_token %}
+    <label>Title {{ form.title }}</label>
+    <label>Category {{ form.category }}</label>
+    <label>Description {{ form.description }}</label>
+    <button class="btn btn-live btn-block" type="submit">Open the studio →</button>
+  </form>
+</div>
+{% endblock %}
